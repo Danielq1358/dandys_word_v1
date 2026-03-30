@@ -1,0 +1,198 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  background: #2b1d0e;
+  color: #fff;
+}
+
+/* MADERA */
+#game {
+  position: relative;
+  width: 800px;
+  height: 400px;
+  margin: auto;
+  background: repeating-linear-gradient(
+    45deg,
+    #5a3e1b,
+    #5a3e1b 10px,
+    #6b4a21 10px,
+    #6b4a21 20px
+  );
+  border: 6px solid #3a260f;
+  overflow: hidden;
+}
+
+/* PLAYER */
+#player {
+  width: 40px;
+  height: 40px;
+  background: cyan;
+  position: absolute;
+  top: 180px;
+  left: 50px;
+  border-radius: 8px;
+  transition: transform 0.1s;
+}
+
+/* ENEMIGOS */
+.enemy {
+  width: 40px;
+  height: 40px;
+  background: crimson;
+  position: absolute;
+  border-radius: 6px;
+}
+
+/* ESTRELLAS */
+.star {
+  width: 20px;
+  height: 20px;
+  background: gold;
+  position: absolute;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {transform: rotate(0deg);}
+  100% {transform: rotate(360deg);}
+}
+
+/* HUD */
+#hud {
+  margin: 10px;
+  font-size: 20px;
+}
+
+/* MENÚ */
+#menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, rgba(174, 115, 58, 0.85), rgba(22, 11, 6, 0.95));
+  color: #fff;
+}
+
+.menu-cover {
+  position: absolute;
+  inset: 0;
+  background-image: url("../chica.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.28;
+  filter: saturate(1.2) brightness(0.5);
+  z-index: 0;
+}
+
+.menu-box {
+  position: relative;
+  z-index: 1;
+  background: rgba(0,0,0,0.45);
+  border: 2px solid rgba(255,255,255,0.35);
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.8);
+  padding: 30px;
+  max-width: 320px;
+  text-align: center;
+}
+
+.menu-box h1 {
+  margin: 0 0 10px;
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+
+.menu-box p {
+  margin: 0 0 20px;
+  font-size: 16px;
+  color: #fefbd8;
+}
+
+#gameContainer {
+  display: none;
+}
+
+button {
+  padding: 12px 26px;
+  font-size: 18px;
+  background: linear-gradient(120deg, #f2c94c, #f08f3f);
+  border: 1px solid rgba(255, 255, 255, 0.43);
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* LOADING */
+#loadingScreen {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loading-cover {
+  position: absolute;
+  inset: 0;
+  background-image: url("../chica.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.35;
+  filter: brightness(0.55);
+}
+
+.loading-content {
+  position: relative;
+  z-index: 1;
+  width: 320px;
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+}
+
+.loading-content h1 {
+  margin: 0 0 15px;
+  font-size: 2rem;
+}
+
+.spinner {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 16px;
+  border: 5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #f4e04d;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.bar {
+  width: 100%;
+  height: 20px;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#progress {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #adff2f, #32cd32);
+  transition: width 0.2s ease;
+}

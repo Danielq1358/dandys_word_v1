@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dandy World</title>
+  <link rel="stylesheet" href="stiles.css">
+</head>
+<body>
+
+<!-- PANTALLA DE CARGA -->
+<div id="loadingScreen">
+  <div class="loading-cover"></div>
+  <div class="loading-content">
+    <h1>Cargando...</h1>
+    <div class="spinner" aria-hidden="true"></div>
+    <div class="bar"><div id="progress"></div></div>
+  </div>
+</div>
+
+<!-- MENÚ -->
+<div id="menu">
+  <div class="menu-cover"></div>
+  <div class="menu-box">
+    <h1>Dandy World 🪵</h1>
+    <p>Recoge todas las estrellas y evita a los enemigos en un mundo de aventura.</p>
+    <button onclick="startGame()">Comenzar Juego</button>
+  </div>
+</div>
+
+<!-- JUEGO -->
+<div id="gameContainer">
+  <div id="hud">
+    ❤️ <span id="lives">3</span> | Nivel <span id="level">1</span>
+  </div>
+
+  <div id="game">
+    <div id="player"></div>
+  </div>
+</div>
+
+<audio id="collectSound" src="https://assets.mixkit.co/sfx/preview/mixkit-arcade-bonus-229.wav"></audio>
+<audio id="hitSound" src="https://assets.mixkit.co/sfx/preview/mixkit-player-losing-or-failing-2042.wav"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
